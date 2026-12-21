@@ -1,0 +1,47 @@
+{
+  "name": "suvidha-hospital-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "K. SUVIDHA HOSPITAL — Standalone Node.js + Express + Prisma PostgreSQL Backend",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:local": "tsx src/jobs/localPgServer.ts",
+    "dev:full": "tsx src/jobs/devRunner.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.js",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate deploy",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "db:bootstrap": "tsx src/jobs/bootstrapLocalDb.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.4",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.2",
+    "@types/supertest": "^6.0.2",
+    "prisma": "^6.1.0",
+    "rollup": "npm:@rollup/wasm-node@4.71.1",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
